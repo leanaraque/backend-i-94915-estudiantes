@@ -1,0 +1,11 @@
+# Las dependencias: se recuperan con npm install.
+node_modules/
+# Los archivos de entorno con valores reales: nunca se suben.
+.env
+.env.*
+# Excepción: el ejemplo sin valores sí se sube.
+!.env.example
+# Archivo que crea macOS en cada carpeta.
+.DS_Store
+# Registros de errores de npm.
+npm-debug.log*
