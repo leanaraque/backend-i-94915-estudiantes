@@ -36,11 +36,13 @@ npm -v
 
 Tienen que aparecer dos números de versión (por ejemplo, `v26.15.0` y `11.x.x`).
 
+Si no aparecen, no pasa nada al escribir o sale un error, sigue la guía [Si node -v o npm -v no responden](ayuda/node-y-npm-no-responden.md) (Windows, macOS y Linux).
+
 ## Problemas frecuentes
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `node : El término 'node' no se reconoce...` | La terminal se abrió antes de instalar Node.js | Cierra VS Code por completo y vuelve a abrirlo. Si sigue, reinicia la computadora |
+| `node : El término 'node' no se reconoce...` | La terminal se abrió antes de instalar Node.js | Cierra VS Code por completo y vuelve a abrirlo. Si sigue, reinicia la computadora. Si aun así sigue, [esta guía](ayuda/node-y-npm-no-responden.md) |
 | `npm : No se puede cargar el archivo C:\Program Files\nodejs\npm.ps1 porque la ejecución de scripts está deshabilitada` | Windows bloquea los scripts de PowerShell por defecto | Ejecuta una sola vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, responde `S` y abre una terminal nueva |
 | `code : El término 'code' no se reconoce...` (o `command not found: code` en macOS) | VS Code no está en el PATH | Windows: reinstala VS Code con la opción "Agregar a PATH". macOS: en VS Code, **Ctrl/Cmd + Shift + P** > `Shell Command: Install 'code' command in PATH` |
 | `Error [ERR_MODULE_NOT_FOUND]: Cannot find module` | Falta la extensión `.js` en un `import`, o el nombre o la carpeta no coinciden | Revisa la ruta: `./managers/ServiceManager.js`, con mayúsculas iguales al archivo |
