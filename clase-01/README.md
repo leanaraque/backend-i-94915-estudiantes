@@ -42,7 +42,130 @@ mkdir -p src/config src/managers
 touch src/app.js src/server.js src/managers/ServiceManager.js
 ```
 
-**3. PASO 1.** Copia el contenido de cada archivo de [`pasos/paso-1/`](pasos/paso-1/) en el tuyo (reemplaza todo `package.json`) y ejecuta:
+## PASO 1 · El proyecto y el catálogo
+
+**Qué hacer:** abre cada archivo en VS Code, borra todo su contenido, pega el bloque (botón de copiar, arriba a la derecha de cada bloque) y guarda con **Ctrl + S**. `package.json` se reemplaza entero: el que creó `npm init -y` no sirve.
+
+**`package.json`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-1/package.json))
+
+```json
+{
+  "name": "backend-turnos-reservas",
+  "version": "1.0.0",
+  "description": "Sistema backend de turnos y reservas de Spa Manantial",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
+```
+
+**`src/app.js`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-1/src/app.js))
+
+```js
+export const app = {
+  name: "Sistema Backend de Turnos y Reservas",
+  version: "1.0.0",
+  status: "initialized",
+};
+```
+
+**`src/managers/ServiceManager.js`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-1/src/managers/ServiceManager.js))
+
+```js
+const REQUIRED_FIELDS = ["name", "description", "duration", "price", "category", "available"];
+
+export class ServiceManager {
+  constructor() {
+    this.services = [];
+    this.nextId = 1;
+  }
+
+  getServices() {
+    return this.services;
+  }
+
+  getServiceById(id) {
+    const service = this.services.find((s) => s.id === id);
+    if (!service) return null;
+    return service;
+  }
+
+  addService(serviceData) {
+    const missing = REQUIRED_FIELDS.filter((field) => serviceData[field] === undefined);
+    if (missing.length > 0) {
+      throw new Error(`Faltan campos obligatorios: ${missing.join(", ")}`);
+    }
+
+    const newService = {
+      id: this.nextId,
+      name: serviceData.name,
+      description: serviceData.description,
+      duration: serviceData.duration,
+      price: serviceData.price,
+      category: serviceData.category,
+      available: serviceData.available,
+    };
+    this.services.push(newService);
+    this.nextId++;
+    return newService;
+  }
+}
+```
+
+**`src/server.js`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-1/src/server.js))
+
+```js
+import { app } from "./app.js";
+import { ServiceManager } from "./managers/ServiceManager.js";
+
+console.log(`${app.name} · versión ${app.version}`);
+
+const manager = new ServiceManager();
+
+manager.addService({
+  name: "Masaje relajante",
+  description: "Masaje corporal completo con aceites tibios",
+  duration: 60,
+  price: 18000,
+  category: "masajes",
+  available: true,
+});
+
+manager.addService({
+  name: "Masaje descontracturante",
+  description: "Trabajo profundo en espalda, cuello y hombros",
+  duration: 50,
+  price: 20000,
+  category: "masajes",
+  available: true,
+});
+
+manager.addService({
+  name: "Piedras calientes",
+  description: "Masaje con piedras volcánicas templadas",
+  duration: 75,
+  price: 25000,
+  category: "masajes",
+  available: false,
+});
+
+console.log("Catálogo:", manager.getServices());
+console.log("Servicio 3:", manager.getServiceById(3));
+console.log("Servicio 99:", manager.getServiceById(99));
+
+try {
+  manager.addService({ name: "Hidratación facial", price: 12000 });
+} catch (error) {
+  console.log("Rechazado:", error.message);
+}
+```
+
+Ejecuta:
 
 ```bash
 npm start
@@ -50,7 +173,11 @@ npm start
 
 Tienes que ver el catálogo con tres servicios, `Servicio 99: null` y al final `Rechazado: Faltan campos obligatorios: description, duration, category, available`.
 
-**4. PASO 2.** Instala dotenv y crea los archivos de configuración.
+Si te perdiste, la carpeta [`pasos/paso-1/`](pasos/paso-1/) tiene el proyecto completo de este paso.
+
+## PASO 2 · La configuración con Fail-Fast
+
+**1. Instala dotenv y crea los archivos de configuración.**
 
 Windows:
 
@@ -66,30 +193,145 @@ npm install dotenv
 touch .env .env.example .gitignore src/config/env.config.js
 ```
 
-Copia los archivos de [`pasos/paso-2/`](pasos/paso-2/): `.env.example`, `.gitignore`, `src/config/env.config.js` y `src/server.js`. `package.json` no se copia: `npm install dotenv` ya le agregó la dependencia.
+**2. Pega el contenido de cada archivo** y guarda con **Ctrl + S**. `package.json` no se toca: `npm install dotenv` ya le agregó la dependencia (`"dotenv"` dentro de `"dependencies"`).
 
-El archivo `.env` **no está en el repositorio** (nunca se sube). Escríbelo tú, con estas dos líneas:
+El archivo `.env` **no está en el repositorio** (nunca se sube): lo escribes tú, son estas dos líneas.
 
-| Variable | Valor | Qué es |
-|---|---|---|
-| `PORT` | `8080` | El puerto donde va a escuchar el servidor desde la Clase 2 |
-| `NODE_ENV` | `development` | El entorno: `development`, `production` o `test` |
+**`.env`** (en la raíz del proyecto, al lado de `package.json`)
 
 ```text
 PORT=8080
 NODE_ENV=development
 ```
 
+| Variable | Valor | Qué es |
+|---|---|---|
+| `PORT` | `8080` | El puerto donde va a escuchar el servidor desde la Clase 2 |
+| `NODE_ENV` | `development` | El entorno: `development`, `production` o `test` |
+
+**`.env.example`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-2/.env.example))
+
+```text
+PORT=
+NODE_ENV=
+```
+
+**`.gitignore`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-2/.gitignore))
+
+```text
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+npm-debug.log*
+```
+
+**`src/config/env.config.js`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-2/src/config/env.config.js))
+
+```js
+import dotenv from "dotenv";
+
+dotenv.config({ quiet: true });
+
+const ENVIRONMENTS = ["development", "production", "test"];
+
+if (!process.env.PORT?.trim()) {
+  throw new Error("La variable PORT es requerida. Revisa tu archivo .env");
+}
+
+const port = Number(process.env.PORT);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error(`PORT debe ser un número entero entre 1 y 65535. Recibido: ${process.env.PORT}`);
+}
+
+if (!process.env.NODE_ENV?.trim()) {
+  throw new Error("La variable NODE_ENV es requerida. Revisa tu archivo .env");
+}
+
+const nodeEnv = process.env.NODE_ENV.trim();
+if (!ENVIRONMENTS.includes(nodeEnv)) {
+  throw new Error(`NODE_ENV debe ser development, production o test. Recibido: ${nodeEnv}`);
+}
+
+export const config = { port, nodeEnv };
+```
+
+**3. Reemplaza `src/server.js`.** Cambia respecto al PASO 1: la primera línea importa `config`, se muestra el entorno y el puerto, y ya trae la Limpieza facial profunda del Tu turno 1.
+
+**`src/server.js`** ([ver el archivo](https://github.com/leanaraque/backend-i-94915-estudiantes/blob/main/clase-01/pasos/paso-2/src/server.js))
+
+```js
+import { config } from "./config/env.config.js";
+import { app } from "./app.js";
+import { ServiceManager } from "./managers/ServiceManager.js";
+
+console.log(`${app.name} · versión ${app.version}`);
+console.log(`Entorno: ${config.nodeEnv} · Puerto: ${config.port}`);
+
+const manager = new ServiceManager();
+
+manager.addService({
+  name: "Masaje relajante",
+  description: "Masaje corporal completo con aceites tibios",
+  duration: 60,
+  price: 18000,
+  category: "masajes",
+  available: true,
+});
+
+manager.addService({
+  name: "Masaje descontracturante",
+  description: "Trabajo profundo en espalda, cuello y hombros",
+  duration: 50,
+  price: 20000,
+  category: "masajes",
+  available: true,
+});
+
+manager.addService({
+  name: "Piedras calientes",
+  description: "Masaje con piedras volcánicas templadas",
+  duration: 75,
+  price: 25000,
+  category: "masajes",
+  available: false,
+});
+
+manager.addService({
+  name: "Limpieza facial profunda",
+  description: "Limpieza, extracción y mascarilla según tipo de piel",
+  duration: 45,
+  price: 16000,
+  category: "faciales",
+  available: true,
+});
+
+console.log("Catálogo:", manager.getServices());
+console.log("Servicio 3:", manager.getServiceById(3));
+console.log("Servicio 99:", manager.getServiceById(99));
+
+try {
+  manager.addService({ name: "Hidratación facial", price: 12000 });
+} catch (error) {
+  console.log("Rechazado:", error.message);
+}
+```
+
+`src/app.js` y `src/managers/ServiceManager.js` no cambian.
+
 ```bash
 npm start
 ```
 
-Las dos primeras líneas tienen que ser:
+Las dos primeras líneas después del encabezado de npm tienen que ser:
 
 ```text
 Sistema Backend de Turnos y Reservas · versión 1.0.0
 Entorno: development · Puerto: 8080
 ```
+
+Si te perdiste, la carpeta [`pasos/paso-2/`](pasos/paso-2/) tiene el proyecto completo (sin el `.env`, que escribes tú). La versión con comentarios que explican cada línea está en [`final/`](final/).
 
 ## Tu turno 1 · Un servicio más
 
