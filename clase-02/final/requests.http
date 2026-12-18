@@ -1,0 +1,59 @@
+# Archivo de pedidos para la extensión REST Client de VS Code.
+# Cada pedido empieza con ### y un título. Arriba de cada uno aparece "Send Request":
+# un clic lo envía y la respuesta se abre a la derecha.
+# Las líneas que empiezan con # son comentarios: REST Client no las envía.
+# El servidor tiene que estar prendido (npm run dev) en otra terminal.
+### 1. Todos los servicios
+# Lo mismo que abrir la dirección en el navegador. Esperado: 200 y los cuatro servicios.
+GET http://localhost:8080/api/services
+
+### 2. Un servicio que existe
+# El 3 va en la dirección: es req.params.sid. Esperado: 200 y Piedras calientes.
+GET http://localhost:8080/api/services/3
+
+### 3. Un servicio que no existe
+# El id está bien escrito, pero no hay servicio 99. Esperado: 404.
+GET http://localhost:8080/api/services/99
+
+### 4. Un id que no es un número
+# "abc" no es un id válido: el pedido está mal hecho. Esperado: 400.
+GET http://localhost:8080/api/services/abc
+
+### 5. Crear la Hidratación facial
+# POST = crear. La línea Content-Type avisa que los datos van en JSON.
+# Después de los encabezados va una línea en blanco y, abajo, el body (los datos).
+# No mandamos id: lo pone el servidor. Esperado: 201 y el servicio con id 5.
+POST http://localhost:8080/api/services
+Content-Type: application/json
+
+{
+  "name": "Hidratación facial",
+  "description": "Sérum y mascarilla hidratante",
+  "duration": 30,
+  "price": 12000,
+  "category": "faciales",
+  "available": true
+}
+
+### 6. Crear un servicio incompleto
+# Faltan cuatro campos. Esperado: 400 y el mensaje con los campos que faltan.
+POST http://localhost:8080/api/services
+Content-Type: application/json
+
+{
+  "name": "Exfoliación corporal",
+  "price": 15000
+}
+
+### 7. Solo los faciales (Tu turno 2)
+# Lo que va después del ? es la query: req.query.category.
+# Hasta que hagas el Tu turno 2, el servidor la ignora y devuelve todo.
+GET http://localhost:8080/api/services?category=faciales
+
+### 8. Una categoría que no existe (Tu turno 2)
+# Esperado después del Tu turno 2: 200 y una lista vacía.
+GET http://localhost:8080/api/services?category=depilacion
+
+### 9. Solo los no disponibles (extra del Tu turno 2)
+# Esperado después del extra: 200 y solo Piedras calientes.
+GET http://localhost:8080/api/services?available=false

@@ -11,6 +11,7 @@ Cada clase tiene su carpeta:
 | Carpeta | Qué tiene |
 |---|---|
 | `clase-NN/README.md` | Qué vimos, cómo ejecutarlo, los Tu turno con su respuesta y la tarea |
+| `clase-NN/inicio/` | El proyecto como empieza la clase (desde la Clase 2): si no tienes el de la clase anterior, partes de acá |
 | `clase-NN/pasos/paso-N/` | El proyecto completo tal como queda después de cada paso de la clase. Si te pierdes, copias el paso y sigues |
 | `clase-NN/final/` | El resultado de la clase con comentarios que explican cada línea |
 

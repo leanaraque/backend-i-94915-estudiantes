@@ -1,0 +1,42 @@
+### 1. Todos los servicios
+GET http://localhost:8080/api/services
+
+### 2. Un servicio que existe
+GET http://localhost:8080/api/services/3
+
+### 3. Un servicio que no existe
+GET http://localhost:8080/api/services/99
+
+### 4. Un id que no es un número
+GET http://localhost:8080/api/services/abc
+
+### 5. Crear la Hidratación facial
+POST http://localhost:8080/api/services
+Content-Type: application/json
+
+{
+  "name": "Hidratación facial",
+  "description": "Sérum y mascarilla hidratante",
+  "duration": 30,
+  "price": 12000,
+  "category": "faciales",
+  "available": true
+}
+
+### 6. Crear un servicio incompleto
+POST http://localhost:8080/api/services
+Content-Type: application/json
+
+{
+  "name": "Exfoliación corporal",
+  "price": 15000
+}
+
+### 7. Solo los faciales (Tu turno 2)
+GET http://localhost:8080/api/services?category=faciales
+
+### 8. Una categoría que no existe (Tu turno 2)
+GET http://localhost:8080/api/services?category=depilacion
+
+### 9. Solo los no disponibles (extra del Tu turno 2)
+GET http://localhost:8080/api/services?available=false
