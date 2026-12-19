@@ -44,25 +44,57 @@ Hasta la Clase 1, el catálogo de Spa Manantial solo se veía en la terminal de 
 
 **Si tienes tu proyecto de la Clase 1:** en VS Code, menú **File** > **Open Folder** > `backend-turnos-reservas` > **Seleccionar carpeta**. Sigue en el PASO 1.
 
-**Si no lo tienes (o no te funciona):** en una terminal de VS Code (menú **Terminal** > **New Terminal**), pega estos comandos de a uno. Descargan el repositorio del curso y copian el proyecto de la Clase 1 a tu carpeta de usuario.
+**Si no lo tienes (o no te funciona):** abre una terminal en VS Code (menú **Terminal** > **New Terminal**) y pega estos comandos **de a uno**, en orden. Cada uno tiene su caja con el botón de copiar. Entre todos descargan el repositorio del curso y copian el proyecto de la Clase 1 a tu carpeta de usuario. Tardan unos segundos.
 
-```powershell
-cd ~
-Invoke-WebRequest https://github.com/leanaraque/backend-i-94915-estudiantes/archive/refs/heads/main.zip -OutFile curso.zip -UseBasicParsing
-Expand-Archive curso.zip -DestinationPath curso-temp
-Copy-Item curso-temp/backend-i-94915-estudiantes-main/clase-02/inicio backend-turnos-reservas -Recurse
-Remove-Item curso.zip, curso-temp -Recurse -Force
-code -r backend-turnos-reservas
-```
+1. (Ir a tu carpeta de usuario, `C:\Users\tu-nombre`. Ahí va a quedar el proyecto.)
 
-Si ya tienes una carpeta `backend-turnos-reservas` que no funciona, renómbrala antes (por ejemplo, a `backend-viejo`): si no, la copia queda adentro.
+   ```powershell
+   cd ~
+   ```
 
-VS Code se recarga con el proyecto. Abre una terminal nueva y crea el `.env` (nunca se sube a GitHub, por eso no vino en la descarga). Después, `npm install` descarga las librerías:
+2. (Descargar todo el repositorio del curso en un solo archivo comprimido, `curso.zip`.)
 
-```powershell
-Set-Content .env "PORT=8080", "NODE_ENV=development"
-npm install
-```
+   ```powershell
+   Invoke-WebRequest https://github.com/leanaraque/backend-i-94915-estudiantes/archive/refs/heads/main.zip -OutFile curso.zip -UseBasicParsing
+   ```
+
+3. (Descomprimir ese archivo en una carpeta de paso, `curso-temp`.)
+
+   ```powershell
+   Expand-Archive curso.zip -DestinationPath curso-temp
+   ```
+
+4. (Copiar solo el proyecto de la Clase 1 a una carpeta nueva llamada `backend-turnos-reservas`. Si ya tienes una carpeta con ese nombre que no funciona, renómbrala antes, por ejemplo a `backend-viejo`: si no, la copia queda adentro.)
+
+   ```powershell
+   Copy-Item curso-temp/backend-i-94915-estudiantes-main/clase-02/inicio backend-turnos-reservas -Recurse
+   ```
+
+5. (Borrar el archivo comprimido y la carpeta de paso: ya no hacen falta.)
+
+   ```powershell
+   Remove-Item curso.zip, curso-temp -Recurse -Force
+   ```
+
+6. (Abrir el proyecto en esta misma ventana de VS Code. La ventana se recarga.)
+
+   ```powershell
+   code -r backend-turnos-reservas
+   ```
+
+Ya con el proyecto abierto, abre una terminal nueva (menú **Terminal** > **New Terminal**) y sigue con estos dos:
+
+7. (Crear el archivo `.env` con el puerto y el entorno, igual que en la Clase 1. No vino en la descarga porque nunca se sube a GitHub.)
+
+   ```powershell
+   Set-Content .env "PORT=8080", "NODE_ENV=development"
+   ```
+
+8. (Descargar las librerías que pide `package.json`, por ahora solo dotenv, en la carpeta `node_modules`, que tampoco se sube a GitHub.)
+
+   ```powershell
+   npm install
+   ```
 
 <details>
 <summary>En macOS o Linux</summary>
