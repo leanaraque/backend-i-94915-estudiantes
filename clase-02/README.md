@@ -527,7 +527,19 @@ HTTP/1.1 400 Bad Request
 
 </details>
 
-Después, guarda cualquier archivo y envía otra vez el pedido 1: la Hidratación facial desapareció. El servidor se reinició y el catálogo vive en memoria. Es lo esperado hasta la Clase 3.
+**¿Dónde quedó la Hidratación facial?** Un experimento de un minuto:
+
+1. Envía el **pedido 1**. Tienes que ver **cinco** servicios: al final, la Hidratación facial con `"id": 5`.
+2. En la terminal del servidor, presiona **Ctrl + C** para apagarlo (si pregunta `¿Desea terminar el trabajo por lotes (S/N)?`, escribe **S** y Enter). Vuelve a aparecer `PS C:\...>`.
+3. Prende el servidor otra vez:
+
+   ```powershell
+   npm run dev
+   ```
+
+4. Envía el **pedido 1** de nuevo. Solo hay **cuatro** servicios: **la Hidratación facial desapareció**.
+
+**Por qué:** el catálogo vive en la memoria del programa. Cuando el servidor se reinicia, vuelve a los cuatro servicios iniciales. Lo mismo pasa cada vez que guardas un archivo con un cambio, porque `npm run dev` reinicia el servidor solo. No es un error de tu código: es lo esperado hasta la Clase 3, donde lo guardamos en un archivo.
 
 <details>
 <summary>Los conceptos de este bloque, en lenguaje sencillo y con ejemplos</summary>
